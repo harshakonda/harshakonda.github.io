@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Harsha Konda — Senior Software Engineer & Researcher</title>
+    <meta name="description" content="Sri Harsha Konda — Senior Software Engineer, Technical Lead, Solution Architect & Independent Researcher. IEEE Senior Member.">
+    <meta property="og:title" content="Sri Harsha Konda — Senior Software Engineer & Researcher">
+    <meta property="og:description" content="Senior Software Engineer · Solution Architect · Technical Leader · Researcher · IEEE Senior Member">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://harshakonda.github.io">
+    <link rel="canonical" href="https://harshakonda.github.io">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#0B0F19;--bg-card:#111827;--bg-card-hover:#1a2236;--border:#1e293b;--border-accent:#334155;--text:#e2e8f0;--text-muted:#94a3b8;--text-dim:#64748b;--accent:#38bdf8;--accent-warm:#f59e0b;--accent-green:#34d399;--accent-purple:#a78bfa;--serif:'Playfair Display',Georgia,serif;--sans:'Source Sans 3',-apple-system,sans-serif;--mono:'JetBrains Mono',monospace}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-padding-top:80px}
+        body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+        body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+        nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,15,25,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem}
+        nav .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+        nav .logo{font-family:var(--serif);font-size:1.2rem;color:var(--text);text-decoration:none;letter-spacing:-0.02em;font-weight:700}
+        nav .logo span{color:var(--accent)}
+        nav .nav-links{display:flex;gap:2rem;list-style:none}
+        nav .nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;transition:color .3s}
+        nav .nav-links a:hover{color:var(--accent)}
+        .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+        .hamburger span{width:24px;height:2px;background:var(--text-muted);transition:.3s}
+
+        .hero{min-height:100vh;display:flex;align-items:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(56,189,248,0.08) 0%,transparent 70%);pointer-events:none}
+        .hero::after{content:'';position:absolute;bottom:-10%;left:-5%;width:400px;height:400px;background:radial-gradient(circle,rgba(167,139,250,0.06) 0%,transparent 70%);pointer-events:none}
+        .hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 380px;gap:4rem;align-items:center}
+        .hero-text .eyebrow{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.25rem;opacity:0;animation:fadeUp .8s .2s forwards}
+        .hero-text h1{font-family:var(--serif);font-size:clamp(2.5rem,5vw,3.75rem);line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .4s forwards}
+        .hero-text h1 .highlight{background:linear-gradient(135deg,var(--accent) 0%,var(--accent-purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero-text .subtitle{font-size:1.125rem;color:var(--text-muted);max-width:540px;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .6s forwards}
+        .hero-badges{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2rem;opacity:0;animation:fadeUp .8s .8s forwards}
+        .badge{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:100px;font-size:.8rem;font-weight:500;border:1px solid var(--border);background:var(--bg-card)}
+        .badge-ieee{border-color:rgba(56,189,248,0.3);color:var(--accent)}
+        .badge-arch{border-color:rgba(52,211,153,0.3);color:var(--accent-green)}
+        .badge-research{border-color:rgba(167,139,250,0.3);color:var(--accent-purple)}
+        .hero-links{display:flex;gap:1rem;opacity:0;animation:fadeUp .8s 1s forwards}
+        .hero-links a{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:8px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .3s}
+        .btn-primary{background:var(--accent);color:var(--bg)}
+        .btn-primary:hover{background:#7dd3fc;transform:translateY(-2px);box-shadow:0 8px 30px rgba(56,189,248,0.2)}
+        .btn-outline{border:1px solid var(--border-accent);color:var(--text)}
+        .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+        .hero-photo{display:flex;justify-content:center;align-items:center;opacity:0;animation:fadeUp .8s .6s forwards}
+        .photo-frame{width:300px;height:300px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-purple));padding:4px;position:relative}
+        .photo-frame .photo-inner{width:100%;height:100%;border-radius:50%;background:var(--bg-card);overflow:hidden;display:flex;align-items:center;justify-content:center}
+        .photo-frame .photo-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+        .photo-orbit{position:absolute;width:360px;height:360px;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 30s linear infinite;pointer-events:none}
+        .orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;opacity:.5}
+        .orbit-dot:nth-child(1){top:0;left:50%;transform:translateX(-50%);background:var(--accent)}
+        .orbit-dot:nth-child(2){bottom:0;left:50%;transform:translateX(-50%);background:var(--accent-purple)}
+        .orbit-dot:nth-child(3){left:0;top:50%;transform:translateY(-50%);background:var(--accent-warm)}
+        .orbit-dot:nth-child(4){right:0;top:50%;transform:translateY(-50%);background:var(--accent-green)}
+        @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+        .stats-bar{background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.5rem 2rem}
+        .stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+        .stat{text-align:center}
+        .stat-number{font-family:var(--serif);font-size:2.25rem;color:var(--accent);letter-spacing:-0.03em}
+        .stat-label{font-size:.825rem;color:var(--text-muted);margin-top:.25rem}
+
+        section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+        .section-header{margin-bottom:3rem}
+        .section-header .label{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem}
+        .section-header h2{font-family:var(--serif);font-size:2.25rem;letter-spacing:-0.02em}
+        .section-header p{color:var(--text-muted);margin-top:.75rem;max-width:600px;font-size:1.05rem}
+
+        .experience-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;margin-bottom:1.5rem;transition:all .3s;position:relative;overflow:hidden}
+        .experience-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),transparent)}
+        .experience-card:hover{background:var(--bg-card-hover);border-color:var(--border-accent);transform:translateY(-2px)}
+        .exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+        .exp-title{font-family:var(--serif);font-size:1.3rem}
+        .exp-company{color:var(--accent);font-weight:600;font-size:1rem}
+        .exp-period{font-family:var(--mono);font-size:.8rem;color:var(--text-dim);white-space:nowrap}
+        .exp-description{color:var(--text-muted);font-size:.95rem;margin-bottom:1.25rem;line-height:1.75}
+        .exp-highlights{display:flex;flex-wrap:wrap;gap:.5rem}
+        .exp-tag{padding:.35rem .85rem;border-radius:6px;font-size:.78rem;font-weight:500;background:rgba(56,189,248,0.08);color:var(--accent);border:1px solid rgba(56,189,248,0.15)}
+
+        .expertise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+        .expertise-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;transition:all .3s}
+        .expertise-item:hover{background:var(--bg-card-hover);border-color:var(--border-accent)}
+        .expertise-item .icon{font-size:1.5rem;margin-bottom:.75rem}
+        .expertise-item h4{font-size:.95rem;font-weight:600;margin-bottom:.35rem}
+        .expertise-item p{font-size:.85rem;color:var(--text-dim)}
+
+        .pub-grid{display:grid;gap:1.25rem}
+        .pub-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.75rem 2rem;transition:all .3s;display:flex;gap:1.25rem;align-items:flex-start;text-decoration:none;color:inherit}
+        .pub-card:hover{background:var(--bg-card-hover);border-color:var(--border-accent)}
+        .pub-icon{width:44px;height:44px;min-width:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2)}
+        .pub-icon-review{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2)}
+        .pub-content{flex:1}
+        .pub-title{font-weight:600;font-size:1rem;margin-bottom:.35rem;line-height:1.4}
+        .pub-venue{font-size:.85rem;color:var(--text-dim);font-style:italic;margin-bottom:.5rem}
+        .pub-status{display:inline-flex;padding:.2rem .6rem;border-radius:4px;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+        .status-published{background:rgba(52,211,153,0.15);color:var(--accent-green)}
+        .status-review{background:rgba(245,158,11,0.15);color:var(--accent-warm)}
+
+        .recognition-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
+        .recog-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:all .3s}
+        .recog-card:hover{background:var(--bg-card-hover);border-color:var(--border-accent);transform:translateY(-2px)}
+        .recog-icon{font-size:2rem;margin-bottom:1rem}
+        .recog-title{font-family:var(--serif);font-size:1.15rem;margin-bottom:.5rem}
+        .recog-desc{color:var(--text-muted);font-size:.9rem}
+
+        .project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:1.5rem}
+        .project-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .3s}
+        .project-card:hover{border-color:var(--border-accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+        .project-banner{height:140px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+        .project-banner-1{background:linear-gradient(135deg,#1e3a5f,#0f2744)}
+        .project-banner-2{background:linear-gradient(135deg,#2d1b4e,#1a0f30)}
+        .project-body{padding:1.75rem}
+        .project-name{font-family:var(--serif);font-size:1.25rem;margin-bottom:.5rem}
+        .project-desc{color:var(--text-muted);font-size:.9rem;margin-bottom:1.25rem}
+        .project-tech{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.25rem}
+        .project-tech span{padding:.25rem .65rem;border-radius:4px;font-size:.72rem;font-family:var(--mono);background:rgba(56,189,248,0.08);color:var(--text-dim);border:1px solid var(--border)}
+        .project-links{display:flex;gap:1rem}
+        .project-links a{font-size:.85rem;color:var(--accent);text-decoration:none;font-weight:500;transition:color .3s}
+        .project-links a:hover{color:#7dd3fc}
+
+        .review-section{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+        .review-block{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem}
+        .review-block h3{font-family:var(--serif);font-size:1.25rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+        .review-list{list-style:none}
+        .review-list li{padding:.65rem 0;border-bottom:1px solid var(--border);color:var(--text-muted);font-size:.9rem;display:flex;align-items:center;gap:.5rem}
+        .review-list li:last-child{border-bottom:none}
+        .review-list li::before{content:'>';color:var(--accent);font-weight:700;font-size:1.1rem}
+
+        .mentorship-highlight{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center;position:relative;overflow:hidden}
+        .mentorship-highlight::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-warm),var(--accent),var(--accent-purple))}
+        .mentorship-highlight .big-text{font-family:var(--serif);font-size:2rem;margin-bottom:.75rem}
+        .mentorship-highlight .big-text em{color:var(--accent-warm);font-style:normal}
+        .mentorship-highlight p{color:var(--text-muted);font-size:1.05rem;max-width:600px;margin:0 auto 1.25rem}
+        .mentorship-highlight a{color:var(--accent);font-size:.9rem;text-decoration:none;font-weight:600;display:inline-block;margin:.25rem .5rem}
+        .mentorship-highlight a:hover{text-decoration:underline}
+
+        .edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem}
+        .edu-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:2rem;transition:all .3s}
+        .edu-card:hover{background:var(--bg-card-hover)}
+        .edu-degree{font-family:var(--serif);font-size:1.15rem;margin-bottom:.35rem}
+        .edu-school{color:var(--accent);font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+        .edu-year{font-family:var(--mono);font-size:.8rem;color:var(--text-dim)}
+
+        .connect{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+        .connect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}
+        .connect-card{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;text-decoration:none;color:var(--text);transition:all .3s}
+        .connect-card:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--bg-card-hover)}
+        .connect-card .c-icon{font-size:1.5rem}
+        .connect-card .c-label{font-weight:600;font-size:.9rem}
+        .connect-card .c-handle{font-size:.8rem;color:var(--text-dim)}
+
+        footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--text-dim);font-size:.85rem}
+        footer a{color:var(--accent);text-decoration:none}
+
+        @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .fade-in{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(0.16,1,0.3,1)}
+        .fade-in.visible{opacity:1;transform:translateY(0)}
+
+        @media(max-width:900px){
+            .hero-inner{grid-template-columns:1fr;text-align:center}
+            .hero-badges{justify-content:center}.hero-links{justify-content:center}
+            .hero-photo{order:-1}.photo-frame{width:200px;height:200px}
+            .photo-orbit{width:250px;height:250px}
+            .stats-inner{grid-template-columns:repeat(2,1fr);gap:1.5rem}
+            .review-section{grid-template-columns:1fr}
+            .recognition-grid,.project-grid,.edu-grid{grid-template-columns:1fr}
+            .hero-text .subtitle{margin:0 auto 2rem}
+            nav .nav-links{display:none}.hamburger{display:flex}
+            nav .nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:rgba(11,15,25,0.97);backdrop-filter:blur(20px);padding:1.5rem 2rem;border-bottom:1px solid var(--border);gap:1rem}
+        }
+        @media(max-width:480px){
+            .hero{padding:5rem 1.25rem 3rem}section{padding:3.5rem 1.25rem}
+            .experience-card{padding:1.5rem}.hero-links{flex-direction:column;align-items:center}
+            .expertise-grid{grid-template-columns:1fr}
+        }
+        @media print{nav,.hero::before,.hero::after,body::before,.photo-orbit{display:none}body{background:#fff;color:#000}a{color:#0066cc}}
+    </style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+    <a href="#" class="logo">Sri Harsha</a>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#recognition">Recognition</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#reviewing">Service</a></li>
+        <li><a href="#connect">Connect</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></nav>
+
+<!-- HERO -->
+<header class="hero"><div class="hero-inner">
+    <div class="hero-text">
+        <div class="eyebrow">Senior Software Engineer · Solution Architect · Researcher</div>
+        <h1>Sri Harsha <span class="highlight">Konda</span></h1>
+        <p class="subtitle">Senior Software Engineer, Technical Leader, and Independent Researcher with 10+ years of experience designing mission-critical, real-time systems at nationwide scale. Specializing in Human-Centered AI, event-driven architectures, and large-scale distributed systems.</p>
+        <div class="hero-badges">
+            <span class="badge badge-ieee">⚡ IEEE Senior Member</span>
+            <span class="badge badge-arch">🏗️ Solution Architect</span>
+            <span class="badge badge-research">🔬 Independent Researcher</span>
+        </div>
+        <div class="hero-links">
+            <a href="https://www.linkedin.com/in/sri-harsha-konda-412997bb/" target="_blank" rel="noopener" class="btn-primary">LinkedIn Profile →</a>
+            <a href="https://github.com/harshakonda" target="_blank" rel="noopener" class="btn-outline">GitHub</a>
+        </div>
+    </div>
+    <div class="hero-photo">
+        <div class="photo-frame">
+            <div class="photo-inner">
+                <img src="Headshot.jpeg" alt="Sri Harsha Konda">
+            </div>
+            <div class="photo-orbit">
+                <div class="orbit-dot"></div><div class="orbit-dot"></div>
+                <div class="orbit-dot"></div><div class="orbit-dot"></div>
+            </div>
+        </div>
+    </div>
+</div></header>
+
+<!-- STATS -->
+<div class="stats-bar"><div class="stats-inner">
+    <div class="stat fade-in"><div class="stat-number">10+</div><div class="stat-label">Years in Software Engineering</div></div>
+    <div class="stat fade-in"><div class="stat-number">6</div><div class="stat-label">Research Publications</div></div>
+    <div class="stat fade-in"><div class="stat-number">10+</div><div class="stat-label">Hackathons Judged</div></div>
+    <div class="stat fade-in"><div class="stat-number">3</div><div class="stat-label">Professional Memberships</div></div>
+</div></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <div class="section-header fade-in"><div class="label">// Career</div><h2>Professional Experience</h2></div>
+
+    <div class="experience-card fade-in">
+        <div class="exp-header">
+            <div><div class="exp-title">Senior Software Engineer / Technical Lead</div><div class="exp-company">Walmart Global Tech</div></div>
+            <div class="exp-period">Sept 2018 – Present</div>
+        </div>
+        <p class="exp-description">Leading a cross-functional team of 8+ engineers across mobile, backend, and platform systems. Architecting mission-critical real-time retail systems including event-driven pipelines, remote approval workflows, and mobile checkout platforms. Driving observability, SLA-driven alerting, and performance optimization at enterprise scale.</p>
+        <div class="exp-highlights">
+            <span class="exp-tag">Distributed Systems</span>
+            <span class="exp-tag">Event-Driven Architecture</span>
+            <span class="exp-tag">Kafka</span>
+            <span class="exp-tag">Kubernetes</span>
+            <span class="exp-tag">GCP</span>
+            <span class="exp-tag">Java / Kotlin / Go</span>
+            <span class="exp-tag">WebSockets</span>
+            <span class="exp-tag">Human-Centered AI</span>
+        </div>
+    </div>
+
+    <div class="experience-card fade-in">
+        <div class="exp-header">
+            <div><div class="exp-title">Senior Programmer Analyst</div><div class="exp-company">Cyma Systems Inc (Client: YRC Freight)</div></div>
+            <div class="exp-period">May 2015 – Aug 2018</div>
+        </div>
+        <p class="exp-description">Supported dispatch operations across 300+ distribution centers. Built routing and scheduling systems enabling 10,000+ daily freight movements. Drove system optimization, module ownership, and junior mentorship. Developed integrations with billing, route optimization, and tracking systems.</p>
+        <div class="exp-highlights">
+            <span class="exp-tag">Logistics Systems</span>
+            <span class="exp-tag">Routing & Scheduling</span>
+            <span class="exp-tag">System Optimization</span>
+            <span class="exp-tag">Mentorship</span>
+        </div>
+    </div>
+
+    <div class="experience-card fade-in">
+        <div class="exp-header">
+            <div><div class="exp-title">Technical Architect</div><div class="exp-company">ClassBandit — NYEdTech Hackathon 2026</div></div>
+            <div class="exp-period">2026</div>
+        </div>
+        <p class="exp-description">Architecting a classroom gamification platform with virtual class pets, CASEL-aligned behavioral goals, and real-time point tracking. Full-stack system design with Next.js, Supabase, and real-time collaboration features.</p>
+        <div class="exp-highlights">
+            <span class="exp-tag">Next.js</span>
+            <span class="exp-tag">Supabase</span>
+            <span class="exp-tag">TypeScript</span>
+            <span class="exp-tag">EdTech</span>
+            <span class="exp-tag">Gamification</span>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+    <div class="section-header fade-in"><div class="label">// Expertise</div><h2>Core Expertise</h2></div>
+    <div class="expertise-grid">
+        <div class="expertise-item fade-in"><div class="icon">🤖</div><h4>Human-Centered AI</h4><p>Human–AI Interaction, AI-assisted workflows, decision support systems</p></div>
+        <div class="expertise-item fade-in"><div class="icon">⚡</div><h4>Event-Driven Architecture</h4><p>Kafka, Redis, AMQ, real-time streaming pipelines</p></div>
+        <div class="expertise-item fade-in"><div class="icon">🌐</div><h4>Distributed Systems</h4><p>Large-scale systems, multi-region failover, WebSockets</p></div>
+        <div class="expertise-item fade-in"><div class="icon">📊</div><h4>Data & Observability</h4><p>GCP analytics, data pipelines, SLA-driven monitoring</p></div>
+        <div class="expertise-item fade-in"><div class="icon">📱</div><h4>Mobile Engineering</h4><p>Kotlin, Android, React Native</p></div>
+        <div class="expertise-item fade-in"><div class="icon">👥</div><h4>Engineering Leadership</h4><p>Teams of 8+, roadmaps, cross-functional collaboration</p></div>
+    </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+    <div class="section-header fade-in">
+        <div class="label">// Research</div><h2>Publications & Research</h2>
+        <p>Independent researcher specializing in human-centered AI, real-time systems, and responsible technology deployment.</p>
+    </div>
+    <div class="pub-grid">
+        <a href="https://dx.doi.org/10.2139/ssrn.5843649" target="_blank" rel="noopener" class="pub-card fade-in">
+            <div class="pub-icon">📄</div>
+            <div class="pub-content">
+                <div class="pub-title">Human-Centered AI for Real-Time Self-Checkout Assistance in Large-Scale Retail Environments</div>
+                <div class="pub-venue">Preprint — SSRN</div>
+                <span class="pub-status status-published">Published</span>
+            </div>
+        </a>
+        <a href="https://doi.org/10.36227/techrxiv.176541757.78479422/v1" target="_blank" rel="noopener" class="pub-card fade-in">
+            <div class="pub-icon">📄</div>
+            <div class="pub-content">
+                <div class="pub-title">A Risk-Based Ethical Governance Framework for Retail AI with Proportionality, Oversight, and Regulatory Alignment</div>
+                <div class="pub-venue">Preprint — TechRxiv</div>
+                <span class="pub-status status-published">Published</span>
+            </div>
+        </a>
+        <a href="https://doi.org/10.36227/techrxiv.176541757.73983335/v1" target="_blank" rel="noopener" class="pub-card fade-in">
+            <div class="pub-icon">📄</div>
+            <div class="pub-content">
+                <div class="pub-title">Membership-Driven Shrink Reduction with a Privacy-Centric Retail Architecture and Trust-Scoring Framework</div>
+                <div class="pub-venue">Preprint — TechRxiv</div>
+                <span class="pub-status status-published">Published</span>
+            </div>
+        </a>
+        <a href="https://doi.org/10.36948/ijfmr.2025.v07i06.63373" target="_blank" rel="noopener" class="pub-card fade-in">
+            <div class="pub-icon">📄</div>
+            <div class="pub-content">
+                <div class="pub-title">Real-Time Micro-Fulfillment Orchestration in Omnichannel Retail Using Multi-Agent Reinforcement Learning Framework</div>
+                <div class="pub-venue">International Journal for Multidisciplinary Research (IJFMR), 2025</div>
+                <span class="pub-status status-published">Peer-Reviewed & Published</span>
+            </div>
+        </a>
+        <div class="pub-card fade-in">
+            <div class="pub-icon pub-icon-review">📝</div>
+            <div class="pub-content">
+                <div class="pub-title">Why Fully Autonomous AI Fails in Critical Systems</div>
+                <div class="pub-venue">IEEE Computer — Under Peer Review</div>
+                <span class="pub-status status-review">In Review</span>
+            </div>
+        </div>
+        <div class="pub-card fade-in">
+            <div class="pub-icon pub-icon-review">📝</div>
+            <div class="pub-content">
+                <div class="pub-title">Human-Guided AI for Real-Time Retail Systems</div>
+                <div class="pub-venue">IEEE Computer — Under Peer Review</div>
+                <span class="pub-status status-review">In Review</span>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top:1.5rem;text-align:center">
+        <a href="https://orcid.org/0009-0009-7810-9130" target="_blank" rel="noopener" style="color:var(--accent);font-size:.9rem;text-decoration:none;font-weight:600">View full research profile on ORCID →</a>
+    </div>
+</section>
+
+<!-- RECOGNITION -->
+<section id="recognition">
+    <div class="section-header fade-in"><div class="label">// Recognition</div><h2>Professional Recognition</h2></div>
+    <div class="recognition-grid">
+        <div class="recog-card fade-in"><div class="recog-icon">⚡</div><div class="recog-title">IEEE Senior Member</div><div class="recog-desc">Elevated January 2026. Recognizes significant contributions to the profession with 10+ years of experience. Less than 10% of IEEE members hold this grade.</div></div>
+        <div class="recog-card fade-in"><div class="recog-icon">🏛️</div><div class="recog-title">BCS Member (MBCS)</div><div class="recog-desc">Member of the British Computer Society — The Chartered Institute for IT. Pursuing FBCS Fellowship recognition.</div></div>
+        <div class="recog-card fade-in"><div class="recog-icon">🔧</div><div class="recog-title">IET Member (MIET)</div><div class="recog-desc">Member of the Institution of Engineering and Technology. Pursuing FIET Fellowship recognition.</div></div>
+        <div class="recog-card fade-in"><div class="recog-icon">🏆</div><div class="recog-title">Top 10 Android Engineering Mentor</div><div class="recog-desc">Recognized on ADPList as a Top 10 Android Engineering Mentor — a global mentorship platform for technology professionals.</div></div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="section-header fade-in"><div class="label">// Projects</div><h2>Open Source & Projects</h2></div>
+    <div class="project-grid">
+        <div class="project-card fade-in">
+            <div class="project-banner project-banner-1">🐹</div>
+            <div class="project-body">
+                <div class="project-name">ClassBandit</div>
+                <p class="project-desc">Classroom gamification platform with virtual class pets, CASEL-aligned behavioral goals, and real-time point tracking. Built for NYEdTech Hackathon 2026.</p>
+                <div class="project-tech"><span>Next.js</span><span>Supabase</span><span>TypeScript</span><span>Vercel</span></div>
+                <div class="project-links">
+                    <a href="https://github.com/harshakonda/classbandit" target="_blank" rel="noopener">GitHub →</a>
+                    <a href="https://classbandit.vercel.app" target="_blank" rel="noopener">Live Demo →</a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card fade-in">
+            <div class="project-banner project-banner-2">🔍</div>
+            <div class="project-body">
+                <div class="project-name">heapcheck</div>
+                <p class="project-desc">Go memory analysis tool for inspecting heap allocations, detecting memory leaks, and profiling runtime performance in Go applications.</p>
+                <div class="project-tech"><span>Go</span><span>Memory Analysis</span><span>CLI</span><span>Performance</span></div>
+                <div class="project-links">
+                    <a href="https://github.com/harshakonda/heapcheck" target="_blank" rel="noopener">GitHub →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE -->
+<section id="reviewing">
+    <div class="section-header fade-in"><div class="label">// Service</div><h2>Peer Review, Judging & Mentorship</h2></div>
+    <div class="review-section">
+        <div class="review-block fade-in">
+            <h3>📋 Peer Reviewer</h3>
+            <ul class="review-list">
+                <li>IEEE Journals (multiple publications)</li>
+                <li>IJFMR — International Journal for Multidisciplinary Research</li>
+                <li>IJSAT — International Journal of Scientific and Academic Trends</li>
+                <li>IGI Global Journals</li>
+                <li>Microsoft CMT Conference Reviews</li>
+            </ul>
+        </div>
+        <div class="review-block fade-in">
+            <h3>🏅 Hackathon Judge & Evaluator</h3>
+            <ul class="review-list">
+                <li>10+ DevPost Hackathons Judged</li>
+                <li>Claro Awards Evaluator</li>
+                <li>YESIST12 2026 Jury (Applied)</li>
+                <li>IEEE Volunteer Activities</li>
+            </ul>
+        </div>
+    </div>
+    <div class="mentorship-highlight fade-in" style="margin-top:2rem">
+        <div class="big-text">Top 10 <em>Android Engineering Mentor</em></div>
+        <p>Recognized on ADPList for mentoring aspiring engineers globally on software architecture, distributed systems, technical leadership, and career progression. Active workplace mentor providing architectural guidance and code reviews to junior and mid-level engineers.</p>
+        <a href="https://adplist.org/mentors/sri-harsha-konda" target="_blank" rel="noopener">View ADPList Profile →</a>
+        <a href="https://adplist.org/community-certifications/top10fresh-dec-2025-android-engineering-cadb05" target="_blank" rel="noopener">View Top 10 Certification →</a>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <div class="section-header fade-in"><div class="label">// Education</div><h2>Education</h2></div>
+    <div class="edu-grid">
+        <div class="edu-card fade-in"><div class="edu-degree">Master of Science — Electrical Engineering</div><div class="edu-school">San Francisco Bay University</div><div class="edu-year">2015</div></div>
+        <div class="edu-card fade-in"><div class="edu-degree">Bachelor of Technology — Electronics & Communication Engineering</div><div class="edu-school">JNTU Hyderabad</div><div class="edu-year">2013</div></div>
+    </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect" class="connect">
+    <div class="section-header fade-in"><div class="label">// Connect</div><h2>Get in Touch</h2>
+        <p>Open to research collaborations, peer review opportunities, mentorship, and speaking engagements.</p>
+    </div>
+    <div class="connect-grid">
+        <a href="https://www.linkedin.com/in/sri-harsha-konda-412997bb/" target="_blank" rel="noopener" class="connect-card fade-in"><div class="c-icon">💼</div><div><div class="c-label">LinkedIn</div><div class="c-handle">sri-harsha-konda</div></div></a>
+        <a href="https://github.com/harshakonda" target="_blank" rel="noopener" class="connect-card fade-in"><div class="c-icon">🐙</div><div><div class="c-label">GitHub</div><div class="c-handle">harshakonda</div></div></a>
+        <a href="https://orcid.org/0009-0009-7810-9130" target="_blank" rel="noopener" class="connect-card fade-in"><div class="c-icon">🔬</div><div><div class="c-label">ORCID</div><div class="c-handle">0009-0009-7810-9130</div></div></a>
+        <a href="https://adplist.org/mentors/sri-harsha-konda" target="_blank" rel="noopener" class="connect-card fade-in"><div class="c-icon">🎓</div><div><div class="c-label">ADPList</div><div class="c-handle">Mentorship Profile</div></div></a>
+        <a href="mailto:kondasriharsha@gmail.com" class="connect-card fade-in"><div class="c-icon">✉️</div><div><div class="c-label">Email</div><div class="c-handle">kondasriharsha@gmail.com</div></div></a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Sri Harsha Konda. Built with purpose.<br>
+    <a href="https://orcid.org/0009-0009-7810-9130">ORCID</a> · 
+    <a href="https://www.linkedin.com/in/sri-harsha-konda-412997bb/">LinkedIn</a> · 
+    <a href="https://github.com/harshakonda">GitHub</a> ·
+    <a href="https://adplist.org/mentors/sri-harsha-konda">ADPList</a>
+    </p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => { entry.target.classList.add('visible'); }, index * 80);
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => { document.getElementById('navLinks').classList.remove('open'); });
+});
+</script>
+</body>
+</html>
